@@ -1855,7 +1855,7 @@ tonWalletMessage destination_address:string gram_amount:int64 send_mode:int32 bo
 //@description Contains information about a transaction that must be sent from the TON wallet of the current user to send, accept, or cancel an on-chain gift purchase offer.
 //-Use sendTonWalletTransaction with regular_transaction_data and gasless_transaction_data created from message and gasless_message respectively
 //-to send the transaction. Successful sending of the transaction doesn't mean that the operation was completed;
-//-the result of the operation must be checked in the corresponding messageUpgradedGiftOnChainPurchaseOffer message in the chat 777000
+//-the result of the operation must be checked in the corresponding messageUpgradedGiftOnChainPurchaseOffer message in the chat getOption("telegram_service_notifications_chat_id")
 //@offer_address Address of the smart contract of the offer on the TON blockchain
 //@expiration_date Point in time (Unix timestamp) when the offer will expire
 //@message The message that must be sent for a regular transfer
@@ -2835,7 +2835,7 @@ tonConnectSessions sessions:vector<tonConnectSession> = TonConnectSessions;
 
 //@description Represents a pending TON Connect request
 //@session_id Unique identifier of the session
-//@message_id Unique identifier of the service message in the chat 777000 with the request
+//@message_id Unique identifier of the service message in the chat getOption("telegram_service_notifications_chat_id") with the request
 //@body Body of the request
 //@expiration_date Point in time (Unix timestamp) when the request will expire; 0 if never
 //@topic Topic of the request; may be empty if none
@@ -15446,7 +15446,7 @@ setChatAccentColor chat_id:int53 accent_color_id:int32 background_custom_emoji_i
 setChatProfileAccentColor chat_id:int53 profile_accent_color_id:int32 profile_background_custom_emoji_id:int64 = Ok;
 
 //@description Changes the message auto-delete or self-destruct (for secret chats) time in a chat. Requires can_change_info administrator right in basic groups, supergroups, and channels.
-//-Message auto-delete time can't be changed in a chat with the current user (Saved Messages) and the chat 777000 (Telegram)
+//-Message auto-delete time can't be changed in a chat with the current user (Saved Messages) and the chat getOption("telegram_service_notifications_chat_id") (Telegram)
 //@chat_id Chat identifier
 //@message_auto_delete_time New time value, in seconds; unless the chat is secret, it must be from 0 up to 365 * 86400 and be divisible by 86400. If 0, then messages aren't deleted automatically
 setChatMessageAutoDeleteTime chat_id:int53 message_auto_delete_time:int32 = Ok;
@@ -17615,18 +17615,18 @@ sendGiftOnChainPurchaseOffer gift_name:string gram_amount:int64 duration:int32 =
 //@description Cancels an on-chain gift purchase offer sent by the current user; can be used only if getOption("can_use_ton_wallet").
 //-A fine may be charged if the offer is canceled before it expires.
 //-Returns the transaction that must be sent from the TON wallet of the current user to cancel the offer. The offer is canceled only after the transaction is executed on the TON blockchain
-//@message_id Identifier of the message messageUpgradedGiftOnChainPurchaseOffer with the offer in the chat 777000
+//@message_id Identifier of the message messageUpgradedGiftOnChainPurchaseOffer with the offer in the chat getOption("telegram_service_notifications_chat_id")
 cancelGiftOnChainPurchaseOffer message_id:int53 = GiftOnChainPurchaseOfferTransaction;
 
 //@description Accepts an on-chain gift purchase offer received by the current user; can be used only if getOption("can_use_ton_wallet"). The gift must not be listed for sale.
 //-Other offers for the gift will be canceled after the gift is sold.
 //-Returns the transaction that must be sent from the TON wallet of the current user to accept the offer. The offer is accepted only after the transaction is executed on the TON blockchain
 //-and the gift is transferred to the buyer
-//@message_id Identifier of the message messageUpgradedGiftOnChainPurchaseOffer with the offer in the chat 777000
+//@message_id Identifier of the message messageUpgradedGiftOnChainPurchaseOffer with the offer in the chat getOption("telegram_service_notifications_chat_id")
 acceptGiftOnChainPurchaseOffer message_id:int53 = GiftOnChainPurchaseOfferTransaction;
 
 //@description Declines an on-chain gift purchase offer received by the current user. The offer is declined and the buyer is refunded only after the offer is canceled on the TON blockchain
-//@message_id Identifier of the message messageUpgradedGiftOnChainPurchaseOffer with the offer in the chat 777000
+//@message_id Identifier of the message messageUpgradedGiftOnChainPurchaseOffer with the offer in the chat getOption("telegram_service_notifications_chat_id")
 declineGiftOnChainPurchaseOffer message_id:int53 = Ok;
 
 //@description Returns a transaction that must be sent from the TON wallet of the current user to buy an upgraded gift for which upgradedGift.uses_on_chain_resale is true;
